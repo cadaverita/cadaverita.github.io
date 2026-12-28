@@ -1,0 +1,379 @@
+/* The compendium's whole stylesheet, ported from the mockup and grouped by chapter.
+   Black, red and their shades only. The --font-* variables come from next/font in layout.tsx. */
+
+/* ---- shared ---- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;scrollbar-color:#6e0d18 #020000;
+  --k:#020000;--t:#d9a3a3;--q:#ae666a;--r:#e8283a;--hot:#ff3a4b;--line:#26050a;
+  --title:var(--font-jacquard-24),serif;--coarse:var(--font-jacquard-12),serif;
+  --read:var(--font-grenze),serif;--machine:var(--font-vt323),monospace}
+body{margin:0;background:var(--k);color:var(--t);font-family:var(--read);font-size:20px;line-height:1.45}
+h1,h2,h3{font-family:var(--title);font-weight:400;margin:0;line-height:.9}
+p{margin:0}
+.q{color:var(--q)}
+.red{color:var(--r)}
+.bk{display:inline-block}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--hot)}
+button{all:unset;box-sizing:border-box;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+path{stroke-linejoin:bevel}
+.page{position:relative;max-width:1080px;margin:0 auto;padding:40px 28px 150px}
+.page h2,.page>h1{font-size:76px;margin-bottom:26px}
+.links{display:flex;gap:26px;margin-top:8px}
+.links a{color:var(--r);border-bottom:1px solid #6e0d18}
+.links a:hover{color:var(--hot)}
+/* everything the machine says */
+dt,.entry p.red,#panel p.red,.made-t,#turn button,#nth,#say,#note,#plainly,.links a,.surfacing,#skip,#reset{font-family:var(--machine);font-size:22px;line-height:1.25;font-weight:400}
+@media(max-width:860px){
+  .page{padding:30px 20px 170px}
+  .page h2,.page>h1{font-size:62px}
+}
+
+/* ---- hidden code, and the soft darkness that keeps it from behind reading text ---- */
+.etch{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.bk,.toc,#text,#list,.entry>div:first-child,#plainly{position:relative}
+.bk::before,.toc::before,#text::before,#list::before,.entry>div:first-child::before,#plainly::before,#cell::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--k);box-shadow:0 0 44px 24px var(--k)}
+@media(min-width:861px){
+  .bk::before,.toc::before,#text::before,#list::before,.entry>div:first-child::before,#cell::before{box-shadow:0 0 76px 34px var(--k)}
+}
+
+/* ---- header ---- */
+header{position:sticky;top:0;z-index:20;background:var(--k);border-bottom:1px solid var(--line)}
+header::after{content:'';position:absolute;left:0;right:0;top:100%;height:34px;margin-top:1px;pointer-events:none;background:linear-gradient(var(--k),transparent)}
+header>div{max-width:1080px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap}
+.logo{display:block;margin-right:auto;color:var(--r)}
+.logo svg{display:block}
+nav{display:contents}
+nav a,.toc b,.work.lead b,#bn{font-family:var(--title);font-weight:400!important;line-height:1}
+nav a{font-size:29px}
+nav a[aria-current]{color:var(--hot)}
+/* the sealed chapter's tab, once the hunt is solved */
+#secret{font-family:var(--title);font-size:32px;line-height:1;background:var(--r);color:var(--k);padding:5px 14px 7px;margin-block:-4px;animation:ember 3.6s ease-in-out infinite}
+#secret:hover{background:var(--hot);color:var(--k)}
+#secret.wait{visibility:hidden}
+@keyframes ember{0%,100%{box-shadow:0 0 0 1px var(--r),0 0 10px 0 #8a1420}50%{box-shadow:0 0 0 1px var(--r),0 0 34px 6px #a81a28}}
+@media(max-width:860px){
+  header>div{padding:8px 16px;gap:6px 16px;font-size:18px}
+  nav a{font-size:24px}
+  #secret{font-size:28px}
+}
+
+/* ---- front page ---- */
+.page.home{min-height:calc(100vh - 62px);padding:20px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px 48px;align-items:center}
+.home h1{font-size:124px;line-height:.82}
+.home .slogan{font-size:27px;line-height:1.25;margin-top:20px}
+.toc{list-style:none;margin:26px 0 0;padding:0}
+.toc a,.toc button{display:grid;width:100%;grid-template-columns:38px 138px minmax(0,1fr);align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.toc b{font-size:34px}
+.toc a:hover b{color:var(--hot)}
+.toc svg{height:30px;width:176px;grid-column:2/4;align-self:center}
+#note{min-height:29px}
+.home .links{display:inline-flex}
+.surfacing{display:block;width:max-content;margin-top:10px;color:var(--q)}
+.surfacing a{display:inline-block;padding:4px 0}
+#big{display:block;text-align:center}
+#big svg{width:100%;display:block}
+#big .rune{stroke:var(--r)}
+#bn{font-size:36px!important}
+@media(max-width:860px){
+  .page.home{grid-template-columns:minmax(0,1fr);padding:22px 20px 150px}
+  .home h1{font-size:92px}
+  #big{width:100%;max-width:330px;margin:0 auto}
+  /* room for the longest name, so a turn does not change the page's height */
+  #bn{min-height:2em}
+  .toc b{font-size:31px}
+  .toc a,.toc button{grid-template-columns:32px 122px minmax(0,1fr)}
+}
+
+/* ---- works: the panel, the rune ring, the list ---- */
+.rune{fill:none;stroke:#8a1420;stroke-width:1.8}
+/* a name pushed up by its neighbors can stand a little above the drawing */
+#rg{width:100%;display:block;overflow:visible}
+#rg text{font:24px var(--machine);fill:var(--q);paint-order:stroke;stroke:var(--k);stroke-width:10px;stroke-linejoin:round}
+.k{cursor:pointer;outline:none}
+.k:hover .rune,.k.on .rune{stroke:var(--hot)}
+#rg .k:hover text,#rg .k.on text{fill:var(--t)}
+.k:focus-visible .hit{stroke:var(--hot)}
+.k:focus-visible .hit{stroke-width:2}
+/* a rune's name shows only when selected, hovered or focused */
+#rg .k text{opacity:0;pointer-events:none;transition:opacity .2s}
+#rg .k.on text,#rg .k:hover text,#rg .k:focus-visible text{opacity:1}
+#ks:has(.k:hover) .k.on:not(:hover) text{opacity:.18}
+#rg .fam{font:32px var(--title);fill:var(--q);stroke:none;pointer-events:none;transition:fill .3s}
+#rg .fam.on{fill:var(--r)}
+.sg{fill:none;stroke-width:3;stroke:#a81a28;stroke-dasharray:1;animation:cs 3s ease-out}
+@keyframes cs{0%{stroke-dashoffset:1;stroke:var(--hot)}50%{stroke-dashoffset:0;stroke:var(--hot)}100%{stroke-dashoffset:0;stroke:#a81a28}}
+#ringbox{position:relative}
+#desk{display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:20px 24px;align-items:center;min-height:calc(100vh - 150px)}
+#panel{min-height:372px}
+#panel h3{font-size:50px;margin:4px 0 14px;color:var(--r)}
+#panel h3:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+#panel h3:focus:not(:focus-visible){outline:none}
+.shots img{display:block;max-width:100%;margin-top:14px}
+.plain-work{padding:26px 0;border-top:1px solid var(--line)}
+.plain-work h3{font-size:42px;color:var(--r);margin:4px 0 10px}
+.made-t{margin-top:20px}
+.made{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:2px;font:21px/1.3 var(--machine)}
+.made button{border-bottom:1px solid #6e0d18}
+.made button:hover,.uses button:hover,#turn button:hover{color:var(--hot)}
+.uses{display:grid;margin-top:8px}
+.uses button{padding:8px 0;border-top:1px solid var(--line);font-size:22px}
+#turn{display:flex;gap:24px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+#turn button{padding:4px 0}
+#nth{min-width:70px;text-align:center}
+#list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.work{display:grid;grid-template-columns:var(--s) minmax(0,1fr);gap:18px;align-items:center;padding:13px 0;border-top:1px solid var(--line);--s:54px}
+.work b{font-weight:500;font-size:22px;line-height:1.2;display:block}
+.work.lead{grid-column:1/-1;--s:88px}
+.work.lead b{font-size:42px;margin-bottom:3px}
+.work svg{width:var(--s);height:var(--s)}
+.work path{fill:none;stroke:#8a1420;stroke-width:1.6}
+.work:hover b,.work[aria-current] b{color:var(--hot)}
+.work:hover path,.work[aria-current] path{stroke:var(--hot)}
+@media(max-width:1080px){
+  #desk{grid-template-columns:minmax(0,1fr);min-height:0}
+  #ringbox{order:-1;max-width:640px;width:100%;margin:0 auto}
+}
+@media(max-width:860px){
+  /* tall enough for the longest project on a 375 pixel phone */
+  #panel{min-height:390px}
+  #panel h3{font-size:42px}
+  #list{grid-template-columns:minmax(0,1fr)}
+  .work.lead{--s:64px}
+  .work.lead b{font-size:33px}
+}
+
+/* phones: the ring fills the width and the names move to the panel underneath */
+@media(max-width:700px){
+  /* shows the middle of the drawing only, x 104 to 616 and y 19 to 531 */
+  .ring{overflow:hidden}
+  #rg{width:150.78%;margin:-8.79% 0 -9.77% -29.3%}
+  #rg .k text{display:none}
+}
+/* family names never render below 24 pixels */
+@media(max-width:430px){#rg .fam{font-size:37px}}
+@media(max-width:374px){#rg .fam{font-size:44px}}
+
+/* ---- diary and bestiary entries ---- */
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px 48px;padding:34px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+/* a creature in its case: the two halves sit side by side while there is room */
+.entry.case{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.entry h2{font-size:46px;margin:6px 0 16px}
+/* what was written in the Markdown file */
+.prose>*+*{margin-top:14px}
+.prose h3{font-size:32px}
+.diary .prose>p:first-child{display:flow-root}
+.diary .prose>p:first-child::first-letter{float:left;font-family:var(--title);font-size:86px;line-height:.74;color:var(--r);padding:4px 10px 0 0}
+.prose a{color:var(--r);border-bottom:1px solid #6e0d18}
+.prose a:hover{color:var(--hot)}
+.prose img{max-width:100%}
+.prose pre,.prose code{font-family:var(--machine);font-size:20px}
+.prose pre{white-space:pre-wrap}
+.entry .aside{position:relative;font-style:italic}
+.entry .note{margin-top:14px}
+.emblem{display:block;box-sizing:content-box;width:196px;padding:34px;margin:-28px -34px -34px -10px;background:radial-gradient(closest-side,var(--k) 72%,transparent)}
+.emblem .i4{transition:fill .3s}
+.entry:hover .emblem .i4{fill:var(--hot)}
+dl{margin:0}
+dt{color:var(--q)}
+dd{margin:0 0 14px}
+.plate{position:relative;border:1px solid #4a0b12;padding:26px;display:grid;place-items:center;min-height:230px}
+.entry .plate{background:var(--k)}
+.tape{position:absolute;pointer-events:none;z-index:3;top:50%;left:50%;margin:22px 0 0 -52px}
+.tape svg{display:block}
+/* the emblem reaches past its column; this pulls it in until the page margin can hold it */
+@media(max-width:1120px){
+  .emblem{margin-left:-18px}
+}
+@media(max-width:860px){
+  .entry{grid-template-columns:minmax(0,1fr)}
+  .entry .aside:has(.emblem){min-height:96px}
+  .emblem{width:147px;margin:-34px}
+  .emblem+.note{margin-top:40px}
+}
+
+/* ---- about: the nervous system and its text box ---- */
+.lede{font-size:27px;line-height:1.3;margin-bottom:18px}
+.lede~p{margin-bottom:14px}
+.facts{margin-top:30px}
+.facts dd{margin:0 0 20px}
+@media(min-width:861px){
+  .facts{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 26px}
+}
+/* The plain text is all there is until the page is running. Where the browser can tell that scripts
+   are on, the map takes its place from the first drawing, so nothing jumps. */
+#mind,#plainly{display:none}
+.nervous[data-view=plain] #plainly,.nervous[data-ready] #plainly{display:inline-block}
+.nervous[data-ready][data-view=map] #mind{display:grid}
+.nervous[data-ready][data-view=map] #plain{display:none}
+@media(scripting:enabled){
+  .nervous:not([data-ready]) #mind{display:grid}
+  .nervous:not([data-ready]) #plainly{display:inline-block}
+  /* If the page's script has not arrived after six seconds, the text takes the map's place.
+     Should it arrive later, the rules above bring the map back. */
+  .nervous:not([data-ready]) #plain{height:0;overflow:hidden;visibility:hidden;animation:late-text 0s 6s forwards}
+  .nervous:not([data-ready]) :is(#mind,#plainly){animation:late-map 0s 6s forwards}
+}
+@keyframes late-text{to{height:auto;overflow:visible;visibility:visible}}
+@keyframes late-map{to{height:0;min-height:0;margin:0;padding:0;border-width:0;overflow:hidden;visibility:hidden}}
+#plain:focus{outline:none}
+#plain:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+#mind{grid-template-columns:572px minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding-top:14px}
+#map{position:relative}
+/* the map is painted on this canvas; the SVG above it holds the labels and what can be clicked */
+#pixels{display:block;position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none;background:radial-gradient(closest-side at 48% 46%,var(--k) 78%,transparent)}
+#nerves{display:block;position:relative;width:100%;overflow:visible}
+.cel{cursor:pointer;outline:none}
+.cel text{font:29px var(--coarse);fill:var(--t);text-anchor:middle;paint-order:stroke;stroke:var(--k);stroke-width:8px;stroke-linejoin:round}
+.cel:hover text,.cel.on text{fill:var(--hot)}
+.cel:focus-visible text{text-decoration:underline}
+.cel .halo{fill:none;stroke:none}
+.cel .halo circle{vector-effect:non-scaling-stroke}
+.cel:focus-visible .halo circle:first-child{stroke:var(--k);stroke-width:9}
+.cel:focus-visible .halo circle:last-child{stroke:var(--hot);stroke-width:3;stroke-dasharray:7 5}
+#cell{position:relative;margin-top:56px;padding:8px 0 10px 28px;border-left:4px solid var(--r);align-self:start;min-height:505px;display:flex;flex-direction:column}
+#cellbody{flex:1;animation:wake .45s ease-out}
+@keyframes wake{from{opacity:0;transform:translateX(-10px)}}
+#cellbody h3{font-family:var(--coarse);font-size:46px;margin:0 0 14px;color:var(--r)}
+#cellbody p{margin-bottom:12px}
+#cellbody .lede{font-size:25px}
+#cellbody .li{padding:9px 0;border-top:1px solid var(--line)}
+.fams{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:14px}
+.fams button{font:29px/1.25 var(--title);color:var(--q)}
+.fams button:hover{color:var(--hot)}
+.fams button[aria-pressed=true]{color:var(--r);box-shadow:0 2px 0 var(--r)}
+.bits{display:flex;flex-wrap:wrap;gap:3px 18px;font:23px/1.25 var(--machine)}
+#plainly{margin:26px 28px 0 0;color:var(--q);border-bottom:1px solid #6e0d18}
+#plainly:hover{color:var(--hot)}
+/* beside each other, the map, the box and the link under them fit an 800 pixel screen */
+@media(min-width:1061px){
+  .page.about h2{margin-bottom:12px}
+  #plainly{margin-top:6px}
+}
+.sk{margin:0 0 14px}
+.sk b{display:block;font:400 28px/1.1 var(--title);color:var(--r)}
+@media(max-width:1060px){
+  #mind{grid-template-columns:minmax(0,1fr)}
+  #map{max-width:620px;width:100%;margin:0 auto}
+  #cell{margin-top:0;padding:18px 0 0;border-left:0;border-top:4px solid var(--r);min-height:500px}
+}
+@media(max-width:700px){
+  .cel text{font-size:46px;stroke-width:12px}
+  #cellbody h3{font-size:42px}
+  /* the longest text on a 375 pixel phone */
+  #cell{min-height:570px}
+}
+
+/* ---- the moth hunt: hidden moths, the tray, the catch animation ---- */
+.moth{position:absolute;display:block;color:rgb(38,7,12);transition:color .25s;-webkit-tap-highlight-color:transparent;z-index:2}
+.moth svg{display:block;overflow:visible}
+.moth:hover,.moth:focus-visible{color:var(--r)!important}
+.moth .w{animation:flit 11s step-end infinite}
+.w.shut,.w.mark{opacity:0}
+.moth .w.shut{animation-name:flat}
+.moth .w.mark{animation-name:tell}
+.moth:hover .w,.moth:focus-visible .w,.plain .w{animation:none;opacity:0}
+.moth:hover .mark,.moth:focus-visible .mark,.moth.plain .mark{opacity:1}
+.moth.plain{position:relative;color:#a81a28}
+.mount{width:168px;height:192px}
+.mount .dead{display:block;color:#a81a28}
+@keyframes flit{0%,93%,99.5%{opacity:1}91.5%,94.5%{opacity:0}}
+@keyframes flat{0%,93%{opacity:0}91.5%{opacity:1}}
+@keyframes tell{0%,99.5%{opacity:0}94.5%{opacity:1}}
+@media(hover:none){.moth{color:rgb(74,13,22)}}
+#tray{position:fixed;left:12px;bottom:18px;z-index:30;background:var(--k);border:1px solid #8a1420;padding:12px 18px 14px;text-align:center;width:max-content;max-width:calc(100vw - 24px)}
+.rowl{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.cell{width:40px;height:46px;border-bottom:2px solid #6e0d18;font-family:var(--title);font-size:38px;line-height:44px;text-align:center;color:var(--r)}
+.cell i{display:grid;place-items:center;height:100%}
+.cell svg{width:25px;height:25px}
+#tray.few .cell svg{width:15px;height:15px}
+.mir i{transform:scaleX(-1)}
+button.cell{border:1px solid #6e0d18}
+button.cell:hover{border-color:var(--hot);color:var(--hot)}
+#tray.few{padding:8px 12px 10px;font-size:17px;text-align:left}
+#tray.few .cell{width:24px;height:30px;font-size:26px;line-height:28px}
+#tray.few .rowl{gap:5px;margin-top:4px;justify-content:flex-start}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#skip{position:fixed;right:22px;bottom:20px;z-index:50;padding:8px 14px;border:1px solid #8a1420;background:var(--k)}
+@media(max-width:1120px){.home .moth{right:0!important}}
+/* clear of a tray in the bottom left corner */
+@media(max-width:1079px){.bestiary>.moth{left:auto!important;right:14px!important}}
+@media(max-width:860px){
+  .home .moth{right:14px!important}
+  .diary .moth{top:44px!important;right:20px!important}
+  .cell{width:34px}
+}
+/* on wide screens a small tray moves up into the header */
+@media(min-width:1080px){
+  #tray.few:not([hidden]){top:0;bottom:auto;left:calc(max(50vw - 540px,0px) + 92px);height:62px;padding:0;border:0;background:none;display:flex;flex-direction:row-reverse;align-items:center;gap:16px}
+  #tray.few .rowl{margin:0}
+}
+/* narrow enough to leave a moth on the right in reach */
+@media(max-width:860px){
+  #tray.few{max-width:calc(100% - 92px)}
+  .works>.moth{right:14px!important}
+}
+@media(max-width:374px){
+  .cell{width:30px}
+  .rowl{gap:6px}
+}
+/* keyboard focus and links within a page stop short of the header, of the small tray which hangs a
+   little below it, and leave room for the focus ring. The header wraps on the narrowest phones. */
+html{scroll-padding-top:68px}
+@media(max-width:391px){html{scroll-padding-top:90px}} /* 374px and a scrollbar */
+/* with the extra tab the header takes a second line sooner, and a taller one */
+@media(max-width:509px){html:has(#secret){scroll-padding-top:100px}}
+/* what is focused in the header or the tray is in view already: without this the page jumps */
+/* Not once a pointer has been used, until Tab: a click followed by any key counts as
+   :focus-visible too, and Page Down would skip lines. Tray sets the mark. */
+html:not([data-pointer]):has(header :focus-visible,#tray :focus-visible){scroll-padding-block:0!important}
+/* where it has room, the grown tray is a strip under the header and takes its own space */
+@media(min-width:1080px){
+  #tray:not(.few){position:sticky;top:57px;left:auto;bottom:auto;width:auto;max-width:none;border-width:0 0 1px;padding:8px 28px 10px;display:grid;grid-template-columns:repeat(2,328px);justify-content:center;column-gap:40px}
+  #tray:not(.few) #say{grid-column:1/-1}
+  #tray:not(.few) .rowl{margin-top:4px}
+  html:has(#tray:not([hidden],.few)){scroll-padding-top:162px}
+}
+/* below that it lies over the corner: keyboard focus stops short of it, and the page
+   ends with room for its last lines to scroll clear */
+@media(max-width:1079px){
+  html:has(#tray.few:not([hidden])){scroll-padding-bottom:140px}
+  html:has(#tray:not([hidden],.few)){scroll-padding-bottom:195px}
+  body:has(#tray.few:not([hidden])) .page{padding-bottom:180px}
+  body:has(#tray:not([hidden],.few)) .page{padding-bottom:200px}
+}
+/* on phones the grown tray is kept as low as it can be */
+@media(max-width:860px){
+  #tray:not(.few){bottom:10px;padding:6px 10px}
+  #tray:not(.few) #say{font-size:18px;line-height:1.1}
+  #tray:not(.few) .rowl{margin-top:4px}
+  #tray:not(.few) .cell{height:28px;font-size:26px;line-height:26px}
+  #tray:not(.few) button.cell{height:32px;line-height:30px}
+  #tray:not(.few) .cell svg{width:18px;height:18px}
+  html:has(#tray:not([hidden],.few)){scroll-padding-bottom:150px}
+  body:has(#tray:not([hidden],.few)) .page{padding-bottom:170px}
+}
+
+/* ---- the reveal: a dialog over everything, its darkness drawn on the canvas ---- */
+#reveal{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:inherit;overflow:hidden;outline:none;touch-action:none}
+#reveal::backdrop{background:transparent}
+
+/* ---- the sealed chapter ---- */
+.toc a:hover .rune{stroke:var(--hot)}
+.sealed .opening{font-size:26px;margin:14vh 0}
+/* a browser that will run the page waits to hear which it is; six seconds if it never does */
+@media(scripting:enabled){
+  .sealed [data-wait]{animation:unwait 0s 6s backwards}
+}
+@keyframes unwait{from{visibility:hidden}}
+.page.sealed h2{font-size:150px;color:var(--r)}
+@media(max-width:860px){.page.sealed h2{font-size:92px}}
+
+/* ---- reduced motion ---- */
+@media(prefers-reduced-motion:reduce){
+  .sg,.moth .w,#secret,#cellbody{animation:none}
+  #rg .k text,#rg .fam,.emblem .i4{transition:none}
+  #secret{box-shadow:0 0 24px 3px #a81a28}
+}

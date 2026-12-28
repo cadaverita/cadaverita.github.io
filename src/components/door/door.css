@@ -1,0 +1,27 @@
+/* The moth door. Every name begins with "mothdoor", to stay clear of both sites' styles. */
+
+/* an empty place at the end of the label, so the label itself does not change */
+.mothdoor-perch{position:relative}
+.mothdoor-moth{position:absolute;left:16px;bottom:-4px;padding:0;border:0;background:none;color:#1d0b10;cursor:pointer;transition:color .3s;outline-offset:4px;-webkit-tap-highlight-color:transparent}
+.mothdoor-moth svg{display:block;max-width:none}
+.mothdoor-moth[data-lit],.mothdoor-moth[data-known],.mothdoor-moth:hover,.mothdoor-moth:focus-visible{color:#e8283a}
+.mothdoor-moth:focus-visible,.mothdoor-moth[data-back=keys]:focus{outline:2px solid #ff3a4b}
+.mothdoor-moth[data-back=pointer]:focus{outline:none}
+.mothdoor-wing{animation:mothdoor-rest 5s step-end infinite}
+.mothdoor-shut{opacity:0;animation-name:mothdoor-flick}
+@keyframes mothdoor-rest{0%,94%,99%{opacity:1}91%,97%{opacity:0}}
+@keyframes mothdoor-flick{0%,94%,99%{opacity:0}91%,97%{opacity:1}}
+/* no cursor to find it with, so a little brighter */
+@media(hover:none){.mothdoor-moth{color:#4a101b}}
+@media(prefers-reduced-motion:reduce){.mothdoor-wing{animation:none}}
+
+/* what lies behind the page: loaded unseen, then shown through the holes */
+.mothdoor-gate{display:block;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;outline:none;touch-action:none;visibility:hidden;pointer-events:none}
+.mothdoor-gate[open]{visibility:visible;pointer-events:auto}
+.mothdoor-gate::backdrop{background:none}
+.mothdoor-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#020000;clip-path:path("M0 0");pointer-events:none}
+.mothdoor-canvas{position:fixed;inset:0;z-index:90;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+.mothdoor-skip{position:fixed;right:28px;bottom:24px;z-index:91;padding:10px 14px;border:1px solid #6e0d18;background:#020000;color:#d9a3a3;font-size:20px;line-height:1;cursor:pointer}
+.mothdoor-skip:hover{color:#ff3a4b}
+.mothdoor-skip:focus-visible{outline:2px solid #ff3a4b;outline-offset:4px}
+.mothdoor-gate [hidden]{display:none}
