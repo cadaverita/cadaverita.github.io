@@ -10,14 +10,43 @@ const navLinks = [
   { name: 'Contact', href: '#contact' },
 ];
 
+// The link of the section being read: the last one whose top has passed the upper third of the
+// window. A section with no link of its own counts as part of the one before it.
+function currentLink(): string | null {
+  // the last section can be too short to get that far up
+  if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    return navLinks[navLinks.length - 1].href;
+  }
+  const passed = navLinks.filter(({ href }) => {
+    const section = document.getElementById(href.slice(1));
+    return section && section.getBoundingClientRect().top <= window.innerHeight / 3;
+  });
+  return passed.length ? passed[passed.length - 1].href : null;
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 50);
+      setCurrent(currentLink());
+    };
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    handleScroll(); // the page may open partway down
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   return (
@@ -42,13 +71,19 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className="text-ash text-sm tracking-wider uppercase hover:text-ember transition-colors duration-300 relative group"
+              aria-current={current === link.href ? 'location' : undefined}
+              className={`${current === link.href ? 'text-ember' : 'text-ash'} text-sm tracking-wider uppercase hover:text-ember transition-colors duration-300 relative group`}
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-amethyst group-hover:w-full transition-all duration-300" />
+              <span className={`absolute -bottom-1 left-0 ${current === link.href ? 'w-full bg-blood' : 'w-0 bg-amethyst'} h-px group-hover:w-full transition-all duration-300`} />
             </a>
           ))}
         </div>
+
+        {/* Where you are, on phones. The menu itself says it to screen readers. */}
+        <span aria-hidden="true" className="md:hidden ml-auto mr-4 text-ember text-sm tracking-wider uppercase">
+          {navLinks.find((link) => link.href === current)?.name}
+        </span>
 
         {/* Mobile Hamburger */}
         <button
@@ -78,7 +113,8 @@ export default function Navbar() {
               key={link.name}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="py-3 text-ash text-sm tracking-wider uppercase hover:text-ember transition-colors duration-300"
+              aria-current={current === link.href ? 'location' : undefined}
+              className={`py-3 ${current === link.href ? 'text-ember' : 'text-ash'} text-sm tracking-wider uppercase hover:text-ember transition-colors duration-300`}
             >
               {link.name}
             </a>
