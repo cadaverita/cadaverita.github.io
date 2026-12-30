@@ -35,16 +35,16 @@ export default function Certifications() {
               <div className="w-3 h-3 rounded-full bg-crimson/60" />
               <div className="w-3 h-3 rounded-full bg-amber-500/60" />
               <div className="w-3 h-3 rounded-full bg-emerald-500/60" />
-              <span className="text-ash/40 text-xs ml-2">certifications.sh</span>
+              <span className="text-ash/80 text-xs ml-2">certifications.sh</span>
             </div>
             <div className="space-y-2">
-              <p className="text-ash/50">$ cat ~/certs/*.cert</p>
+              <p className="text-ash/80">$ cat ~/certs/*.cert</p>
               {certifications.map((cert, i) => (
                 <p key={i} className="text-ash">
                   <span className="text-ember">→</span> {cert}
                 </p>
               ))}
-              <p className="text-ash/50 mt-4">$ █</p>
+              <p className="text-ash/80 mt-4">$ █</p>
             </div>
           </div>
         </div>

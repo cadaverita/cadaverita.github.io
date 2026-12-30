@@ -53,14 +53,14 @@ export default function Navbar() {
         {/* Mobile Hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden flex flex-col gap-1.5 group"
+          className="md:hidden flex flex-col items-center justify-center gap-1.5 size-11 -my-2 -mr-2.5 group"
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
         >
-          <span className={`w-6 h-px bg-bone transition-all duration-300 ${mobileOpen ? 'rotate-45 translate-y-[4px]' : ''}`} />
+          <span className={`w-6 h-px bg-bone transition-all duration-300 ${mobileOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
           <span className={`w-6 h-px bg-bone transition-all duration-300 ${mobileOpen ? 'opacity-0' : ''}`} />
-          <span className={`w-6 h-px bg-bone transition-all duration-300 ${mobileOpen ? '-rotate-45 -translate-y-[4px]' : ''}`} />
+          <span className={`w-6 h-px bg-bone transition-all duration-300 ${mobileOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
         </button>
       </div>
 
@@ -72,13 +72,13 @@ export default function Navbar() {
           mobileOpen ? 'max-h-96 border-b border-ash/10' : 'max-h-0'
         } bg-void/95 backdrop-blur-md`}
       >
-        <div className="px-6 py-4 flex flex-col gap-4">
+        <div className="px-6 py-2 flex flex-col">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="text-ash text-sm tracking-wider uppercase hover:text-ember transition-colors duration-300"
+              className="py-3 text-ash text-sm tracking-wider uppercase hover:text-ember transition-colors duration-300"
             >
               {link.name}
             </a>

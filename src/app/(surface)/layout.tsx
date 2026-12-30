@@ -7,10 +7,24 @@ import "./globals.css";
 const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel-face" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter-face" });
 
+const title = "Hûr Al-‘În | Developer Portfolio";
+const description = "Computer scientist & developer specializing in AI, Systems Programming, and Cybersecurity.";
+
 export const metadata: Metadata = {
-  title: "Hûr Al-‘În | Developer Portfolio",
-  description:
-    "Computer scientist & developer specializing in AI, Systems Programming, and Cybersecurity.",
+  metadataBase: new URL("https://cadaverita.github.io"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  // the preview shown when the address is shared; the picture is public/share.png
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Hûr Al-‘În",
+    title,
+    description,
+    images: [{ url: "/share.png", width: 1200, height: 630, alt: "Hûr Al-‘În, computer scientist" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function SurfaceLayout({

@@ -17,7 +17,7 @@ export default function Philosophy({ entries }: { entries: SurfaceEntry[] }) {
   }, []);
 
   return (
-    <section id="philosophy" ref={ref} className="section-container bg-abyss/30">
+    <section id="philosophy" ref={ref} className="section-container section-band">
       <div className={`transition-all duration-1000 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <p className="text-ember text-sm tracking-[0.3em] uppercase mb-2 font-inter">Core Beliefs</p>
         <h2 className="section-title">Philosophy & Thoughts</h2>

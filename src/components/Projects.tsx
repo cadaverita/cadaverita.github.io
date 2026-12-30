@@ -84,7 +84,7 @@ export default function Projects({ moth }: { moth: ReactNode }) {
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-xs px-2 py-1 bg-void/50 text-ash/70 border border-ash/10"
+                    className="text-xs px-2 py-1 bg-void/50 text-ash border border-ash/10"
                   >
                     {t}
                   </span>

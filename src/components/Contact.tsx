@@ -25,12 +25,12 @@ export default function Contact() {
         <h2 className="section-title">Contact</h2>
         <div className="divider" />
 
-        <div className="max-w-2xl mx-auto mt-12 text-center">
+        <div className="max-w-2xl mt-12">
           <p className="text-ash text-lg leading-relaxed mb-12">
             {profile.contact}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
             <a
               href={email.href}
               className="group flex items-center gap-3 glass-card px-8 py-4 hover:border-amethyst/60 transition-all duration-500"

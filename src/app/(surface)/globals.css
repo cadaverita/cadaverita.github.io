@@ -95,9 +95,18 @@
   padding-bottom: 6rem;
 }
 
+/* a slightly lighter band across the whole window, behind a centered section */
+.section-band {
+  --band: rgba(18, 18, 18, 0.5);
+  background-color: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+
 .section-title {
   font-family: var(--font-cinzel);
-  font-size: 2.25rem;
+  /* shrinks on the narrowest phones, where the longest heading would not fit */
+  font-size: min(2.25rem, 9.4vw);
   font-weight: 600;
   color: var(--color-bone);
   margin-bottom: 1rem;
@@ -136,9 +145,7 @@
 .divider {
   width: 4rem;
   height: 1px;
-  background: linear-gradient(to right, transparent, var(--color-amethyst), transparent);
-  margin-left: auto;
-  margin-right: auto;
+  background: linear-gradient(to right, var(--color-ember), transparent);
   margin-top: 2rem;
   margin-bottom: 2rem;
 }

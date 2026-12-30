@@ -116,7 +116,7 @@ export default function Hero() {
       {/* Gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-void via-transparent to-void z-[1]" />
 
-      <div className="relative z-10 text-center px-6">
+      <div className="relative z-10 text-center px-6 py-28">
         <div className="animate-fade-in">
           <p className="text-ember text-sm tracking-[0.3em] uppercase mb-6 font-inter">
             Welcome to my domain
@@ -130,8 +130,8 @@ export default function Hero() {
 
         <div className="animate-fade-in" style={{ animationDelay: '0.4s', opacity: 0 }}>
           <p className="text-ash text-lg md:text-xl max-w-2xl mx-auto mb-8 font-light leading-relaxed">
-            Computer Scientist &amp; Aspiring Developer; bridging intelligent systems,
-            low-level architecture, and seamless digital experiences.
+            Computer scientist bridging intelligent systems, low-level architecture, and
+            seamless digital experiences. I made large language models run offline, entirely in the browser.
           </p>
         </div>
 
@@ -152,10 +152,11 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-float motion-reduce:animate-none">
-          <div className="w-px h-16 bg-gradient-to-b from-amethyst/50 to-transparent" />
-        </div>
+      </div>
+
+      {/* Scroll indicator: placed against the whole section, not the text */}
+      <div className="absolute z-10 bottom-8 left-1/2 -translate-x-1/2 animate-float motion-reduce:animate-none">
+        <div className="w-px h-16 bg-gradient-to-b from-amethyst to-transparent" />
       </div>
     </section>
   );
