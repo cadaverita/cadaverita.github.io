@@ -57,7 +57,7 @@ export default function About() {
               <ul className="space-y-2">
                 {surfaceRecognition.map((line) => (
                   <li key={line} className="text-ash text-sm flex items-start gap-2">
-                    <span className="text-ember mt-1">◆</span>
+                    <span className="text-blood mt-1">◆</span>
                     {line}
                   </li>
                 ))}

@@ -4,7 +4,7 @@ import { mirror } from "./pixels.ts";
 
 export type Letter = "A" | "G" | "N" | "O" | "P" | "R";
 
-export const INKS: Record<string, string> = { o: "#020000", 1: "#4a0b12", 2: "#6e0d18", 3: "#a81a28", 4: "#e8283a", 5: "#ff8d97" };
+export const INKS: Record<string, string> = { o: "#020000", 1: "#4a0b12", 2: "#6e0d18", 3: "#a81a28", 4: "#d81c26", 5: "#ddd3cc" };
 
 // The logo, left half plus the center column.
 export const SMALL: string[] = [

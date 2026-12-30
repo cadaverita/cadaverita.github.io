@@ -41,7 +41,7 @@ export default function Certifications() {
               <p className="text-ash/80">$ cat ~/certs/*.cert</p>
               {certifications.map((cert, i) => (
                 <p key={i} className="text-ash">
-                  <span className="text-ember">→</span> {cert}
+                  <span className="text-blood">→</span> {cert}
                 </p>
               ))}
               <p className="text-ash/80 mt-4">$ █</p>

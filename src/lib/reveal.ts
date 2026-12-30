@@ -4,8 +4,8 @@ import { mothRows } from "./art.ts";
 import { bitsOf } from "./hunt.ts";
 
 const BLACK = "#020000";
-const RED = "#e8283a";
-const HOT = "#ff3a4b";
+const RED = "#d81c26";
+const HOT = "#ff3236";
 const STILL_FOR = 2.6; // seconds, with reduced motion
 const FONT_WAIT = 4000;
 

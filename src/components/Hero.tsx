@@ -49,7 +49,7 @@ export default function Hero() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(122, 32, 50, ${p.opacity})`;
+        ctx.fillStyle = `rgba(122, 22, 28, ${p.opacity})`;
         ctx.fill();
       });
 
@@ -63,7 +63,7 @@ export default function Hero() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(122, 32, 50, ${0.08 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(122, 22, 28, ${0.08 * (1 - dist / 120)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -125,7 +125,7 @@ export default function Hero() {
 
         <h1 className="font-cinzel text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-bone mb-6 animate-fade-in-up tracking-wide">
           Hûr<br />
-          <span className="text-ember glow-text"> Al-‘În</span>
+          <span className="text-blood glow-text"> Al-‘În</span>
         </h1>
 
         <div className="animate-fade-in" style={{ animationDelay: '0.4s', opacity: 0 }}>

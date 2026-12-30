@@ -23,7 +23,7 @@ function shine() {
   for (const moth of lit) {
     const box = moth.getBoundingClientRect();
     const v = Math.max(0, 1 - Math.hypot(box.left + box.width / 2 - x, box.top + box.height / 2 - y) / REACH);
-    moth.style.color = v ? `rgb(${[232, 40, 58].map((to, i) => Math.round(from[i] + (to - from[i]) * v))})` : "";
+    moth.style.color = v ? `rgb(${[216, 28, 38].map((to, i) => Math.round(from[i] + (to - from[i]) * v))})` : "";
   }
 }
 

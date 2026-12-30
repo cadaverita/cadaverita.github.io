@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:dark;scrollbar-color:#6e0d18 #020000;
-  --k:#020000;--t:#d9a3a3;--q:#ae666a;--r:#e8283a;--hot:#ff3a4b;--line:#26050a;
+  --k:#020000;--t:#ddd3cc;--q:#9a8c86;--r:#d81c26;--link:#ea3643;--hot:#ff3236;--line:#26050a;
   --title:var(--font-jacquard-24),serif;--coarse:var(--font-jacquard-12),serif;
   --read:var(--font-grenze),serif;--machine:var(--font-vt323),monospace}
 body{margin:0;background:var(--k);color:var(--t);font-family:var(--read);font-size:20px;line-height:1.45}
@@ -13,6 +13,7 @@ h1,h2,h3{font-family:var(--title);font-weight:400;margin:0;line-height:.9}
 p{margin:0}
 .q{color:var(--q)}
 .red{color:var(--r)}
+p.red{color:var(--link)}
 .bk{display:inline-block}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--hot)}
@@ -22,7 +23,7 @@ path{stroke-linejoin:bevel}
 .page{position:relative;max-width:1080px;margin:0 auto;padding:40px 28px 150px}
 .page h2,.page>h1{font-size:76px;margin-bottom:26px}
 .links{display:flex;gap:26px;margin-top:8px}
-.links a{color:var(--r);border-bottom:1px solid #6e0d18}
+.links a{color:var(--link);border-bottom:1px solid #6e0d18}
 .links a:hover{color:var(--hot)}
 /* everything the machine says */
 dt,.entry p.red,#panel p.red,.made-t,#turn button,#nth,#say,#note,#plainly,.links a,.surfacing,#skip,#reset{font-family:var(--machine);font-size:22px;line-height:1.25;font-weight:400}
@@ -166,7 +167,7 @@ nav a[aria-current]{color:var(--hot)}
 .prose h3{font-size:32px}
 .diary .prose>p:first-child{display:flow-root}
 .diary .prose>p:first-child::first-letter{float:left;font-family:var(--title);font-size:86px;line-height:.74;color:var(--r);padding:4px 10px 0 0}
-.prose a{color:var(--r);border-bottom:1px solid #6e0d18}
+.prose a{color:var(--link);border-bottom:1px solid #6e0d18}
 .prose a:hover{color:var(--hot)}
 .prose img{max-width:100%}
 .prose pre,.prose code{font-family:var(--machine);font-size:20px}
@@ -243,7 +244,7 @@ dd{margin:0 0 14px}
 .fams{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:14px}
 .fams button{font:29px/1.25 var(--title);color:var(--q)}
 .fams button:hover{color:var(--hot)}
-.fams button[aria-pressed=true]{color:var(--r);box-shadow:0 2px 0 var(--r)}
+.fams button[aria-pressed=true]{color:var(--link);box-shadow:0 2px 0 var(--r)}
 .bits{display:flex;flex-wrap:wrap;gap:3px 18px;font:23px/1.25 var(--machine)}
 #plainly{margin:26px 28px 0 0;color:var(--q);border-bottom:1px solid #6e0d18}
 #plainly:hover{color:var(--hot)}

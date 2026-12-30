@@ -1,7 +1,7 @@
 // A small drawing breaks into its blocks, which drift away as digits.
 // Ported from the mockup. Draws on a canvas of its own and removes it when done.
-const BRIGHT = "#ff8d97";
-const RED = "#e8283a";
+const BRIGHT = "#ddd3cc";
+const RED = "#d81c26";
 const DARK = "#8a1420";
 
 // `rows` is the drawing, `digits` what its blocks turn into, (cx, cy) its middle on

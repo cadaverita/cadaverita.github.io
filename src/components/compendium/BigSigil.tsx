@@ -57,7 +57,7 @@ export default function BigSigil() {
             return (
               <g key={name}>
                 <path className="rune" d={runePath(skill)} transform={runeTransform(skill)} />
-                <circle fill="#ff3a4b" cx={x.toFixed(1)} cy={y.toFixed(1)} r="4" />
+                <circle fill="#ff3236" cx={x.toFixed(1)} cy={y.toFixed(1)} r="4" />
               </g>
             );
           })}

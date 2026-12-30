@@ -31,7 +31,7 @@ export default function Skills() {
               style={{ animationDelay: `${i * 0.1}s` }}
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="text-ember text-2xl group-hover:text-ember transition-colors">
+                <span className="text-blood text-2xl group-hover:text-ember transition-colors">
                   {category.icon}
                 </span>
                 <h3 className="font-cinzel text-bone text-lg">{category.title}</h3>

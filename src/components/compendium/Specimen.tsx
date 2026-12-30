@@ -51,8 +51,8 @@ export default function Specimen({ hunted }: { hunted: boolean }) {
       <div className="tape">
         <Pixels rows={tape}>
           <path d={runs(tape, "o")} fill="var(--k)" />
-          <path d={runs(tape, "2")} fill="#7c3a3f" />
-          <path d={runs(tape, "3")} fill="#a05a5e" />
+          <path d={runs(tape, "2")} fill="#6e625c" />
+          <path d={runs(tape, "3")} fill="#9a8c86" />
         </Pixels>
       </div>
     </div>

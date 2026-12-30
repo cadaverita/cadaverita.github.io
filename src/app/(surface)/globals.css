@@ -11,13 +11,15 @@
   --color-obsidian: #1A1A2E;
   --color-ash: #A0A0A0;
   --color-silver: #C0C0C0;
-  --color-amethyst: #7A2032;
-  --color-amethyst-glow: #9A3348;
-  --color-crimson: #7A1022;
-  --color-crimson-glow: #9A2042;
+  --color-amethyst: #7A161C;
+  --color-amethyst-glow: #9A2229;
+  --color-crimson: #7A0E15;
+  --color-crimson-glow: #9A1E26;
   --color-bone: #E8E4E0;
   /* Red for text: at least 4.5 to 1 on void and abyss. */
-  --color-ember: #DC4F68;
+  --color-ember: #EA3643;
+  /* Darker red for large text, icons and lines: at least 3 to 1. Too dark for small text. */
+  --color-blood: #C8141E;
 
   --font-cinzel: var(--font-cinzel-face), serif;
   --font-inter: var(--font-inter-face), sans-serif;
@@ -39,8 +41,8 @@
 }
 
 @keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(122, 32, 50, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(122, 32, 50, 0.6); }
+  0%, 100% { box-shadow: 0 0 20px rgba(122, 22, 28, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(122, 22, 28, 0.6); }
 }
 
 @keyframes float {
@@ -61,7 +63,7 @@
   }
 
   ::selection {
-    background-color: rgba(122, 32, 50, 0.4);
+    background-color: rgba(122, 22, 28, 0.4);
     color: white;
   }
 
@@ -74,7 +76,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background-color: rgba(122, 32, 50, 0.5);
+    background-color: rgba(122, 22, 28, 0.5);
     border-radius: 9999px;
   }
 
@@ -134,18 +136,18 @@
 }
 
 .glass-card:hover {
-  border-color: rgba(122, 32, 50, 0.4);
-  box-shadow: 0 0 30px rgba(122, 32, 50, 0.15);
+  border-color: rgba(122, 22, 28, 0.4);
+  box-shadow: 0 0 30px rgba(122, 22, 28, 0.15);
 }
 
 .glow-text {
-  text-shadow: 0 0 20px rgba(122, 32, 50, 0.5);
+  text-shadow: 0 0 20px rgba(122, 22, 28, 0.5);
 }
 
 .divider {
   width: 4rem;
   height: 1px;
-  background: linear-gradient(to right, var(--color-ember), transparent);
+  background: linear-gradient(to right, var(--color-blood), transparent);
   margin-top: 2rem;
   margin-bottom: 2rem;
 }

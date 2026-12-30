@@ -7,7 +7,7 @@ import { onlySkip } from "@/lib/skip";
 // Loaded with this file, not with the page.
 const machine = VT323({ subsets: ["latin"], weight: "400", preload: false });
 
-const INK: Record<string, string> = { 4: "#ff3a4b", 2: "#a81a28", o: "#020000" };
+const INK: Record<string, string> = { 4: "#ff3236", 2: "#a81a28", o: "#020000" };
 const OPEN = mothRows();
 const SHUT = (() => {
   const wings = shutRows();
@@ -100,7 +100,7 @@ function drawRim({ page: { block }, cols, rows, pen }: Board, isOpen: (cell: num
       const edge =
         (x > 0 && !isOpen(i - 1)) || (x < cols - 1 && !isOpen(i + 1)) || (y > 0 && !isOpen(i - cols)) || (y < rows - 1 && !isOpen(i + cols));
       if (!edge && !(hot && Math.random() < 0.22)) continue;
-      pen.fillStyle = hot ? (Math.random() < 0.4 ? "#ff8d97" : "#ff3a4b") : Math.random() < 0.3 ? "#a81a28" : "#6e0d18";
+      pen.fillStyle = hot ? (Math.random() < 0.4 ? "#ddd3cc" : "#ff3236") : Math.random() < 0.3 ? "#a81a28" : "#6e0d18";
       pen.fillRect(x * block, y * block, block, block);
     }
   }
@@ -147,7 +147,7 @@ function eat(canvas: HTMLCanvasElement, frame: HTMLElement, moth: HTMLElement, q
         dx: (Math.random() - 0.5) * 50,
         dy: -30 - Math.random() * 50,
         born: now,
-        shade: shade < 0.2 ? "#ff3a4b" : shade < 0.6 ? "#7a2032" : "#3a1019",
+        shade: shade < 0.2 ? "#ff3236" : shade < 0.6 ? "#7a161c" : "#3a1019",
       });
     }
     const passed = now - then;
