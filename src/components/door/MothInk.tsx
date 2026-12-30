@@ -2,7 +2,7 @@ import { isWing } from "@/lib/art";
 import { runs } from "@/lib/pixels";
 
 // The wings alone, or everything but the wings.
-export const pick = (rows: string[], wing: boolean) => rows.map((row, y) => [...row].map((c, x) => (isWing(x, y) === wing ? c : ".")).join(""));
+export const pick = (rows: string[], wing: boolean, test = isWing) => rows.map((row, y) => [...row].map((c, x) => (test(x, y) === wing ? c : ".")).join(""));
 
 // A hidden moth's blocks, in the color of the text around them. The black under the darker red
 // keeps what lies behind from showing through.

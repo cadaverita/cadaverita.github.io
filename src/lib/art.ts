@@ -72,19 +72,31 @@ export function isWing(x: number, y: number): boolean {
   return y > 3 && Math.abs(x - 10) > (y < 7 ? 5 : 2);
 }
 
+// The logo's wings: not its body, nor the antennae, which end beside a wing tip.
+export function isSmallWing(x: number, y: number): boolean {
+  return y > 1 && Math.abs(x - 7) > (y < 3 ? 2 : 1);
+}
+
 // The wings alone, flicked narrower. Drawn over the still body while a moth twitches.
-export function shutRows(letter?: Letter): string[] {
-  const wing = mothRows(letter).map((row, y) => [...row].map((c, x) => (isWing(x, y) ? c : ".")).join(""));
-  return wing.map((row) =>
+// `body` is how far the body reaches from the center column.
+function flick(rows: string[], wing: typeof isWing, center: number, body: number): string[] {
+  const wings = rows.map((row, y) => [...row].map((c, x) => (wing(x, y) ? c : ".")).join(""));
+  return wings.map((row) =>
     [...row]
       .map((_, x) => {
-        const d = x - 10;
+        const d = x - center;
         const a = Math.abs(d);
-        return a < 3 ? "." : row[10 + Math.sign(d) * Math.round((a - 2) / 0.72 + 2)] || ".";
+        return a <= body ? "." : row[center + Math.sign(d) * Math.round((a - body) / 0.72 + body)] || ".";
       })
       .join(""),
   );
 }
+
+export const shutRows = (letter?: Letter): string[] => flick(mothRows(letter), isWing, 10, 2);
+
+// The logo whole, 12 rows of 15, and its wings flicked.
+export const smallRows = (): string[] => mirror(SMALL);
+export const smallShutRows = (): string[] => flick(smallRows(), isSmallWing, 7, 1);
 
 // Diary emblems, full width.
 export const EMBLEMS = {

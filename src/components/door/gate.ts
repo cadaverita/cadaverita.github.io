@@ -1,5 +1,5 @@
 import { VT323 } from "next/font/google";
-import { isWing, mothRows, shutRows } from "@/lib/art";
+import { isSmallWing, smallRows, smallShutRows } from "@/lib/art";
 import { CLOSE, closing, createEater, gridOf, holesPath, withTimeout } from "@/lib/door";
 import { STUCK } from "@/lib/doorstep";
 import { onlySkip } from "@/lib/skip";
@@ -8,10 +8,10 @@ import { onlySkip } from "@/lib/skip";
 const machine = VT323({ subsets: ["latin"], weight: "400", preload: false });
 
 const INK: Record<string, string> = { 4: "#ff3236", 2: "#a81a28", o: "#020000" };
-const OPEN = mothRows();
+const OPEN = smallRows();
 const SHUT = (() => {
-  const wings = shutRows();
-  return OPEN.map((row, y) => [...row].map((c, x) => (wings[y][x] !== "." ? wings[y][x] : isWing(x, y) ? "." : c)).join(""));
+  const wings = smallShutRows();
+  return OPEN.map((row, y) => [...row].map((c, x) => (wings[y][x] !== "." ? wings[y][x] : isSmallWing(x, y) ? "." : c)).join(""));
 })();
 
 // ---- the page behind ----
@@ -107,7 +107,7 @@ function drawRim({ page: { block }, cols, rows, pen }: Board, isOpen: (cell: num
 }
 
 function drawMoth(pen: CanvasRenderingContext2D, x: number, y: number, block: number, rows: string[]) {
-  const [left, top] = [Math.round(x - 10.5 * block), Math.round(y - 12 * block)];
+  const [left, top] = [Math.round(x - 7.5 * block), Math.round(y - 6 * block)];
   rows.forEach((row, j) =>
     [...row].forEach((c, i) => {
       if (!INK[c]) return;
@@ -124,7 +124,7 @@ function eat(canvas: HTMLCanvasElement, frame: HTMLElement, moth: HTMLElement, q
   const { page, cols, rows, pen } = board;
   const { block } = page;
   const eater = createEater({ ...page, quick });
-  const size = page.width < 700 ? 2 : 3;
+  const size = page.width < 700 ? 3 : 4;
   const grain = Math.floor(block / 3);
   let crumbs: Crumb[] = [];
   let before: number[] = [];

@@ -59,6 +59,7 @@ export default function Works() {
       <div id="desk">
         <div id="text">
           <h2>Works</h2>
+          <HiddenMoth moth={5} spot={2} />
           <ProjectPanel
             index={index}
             skill={skill}
@@ -74,11 +75,14 @@ export default function Works() {
             sigils={chosen.map((p) => ({ key: `${p.slug} ${drawn}`, d: sigilPath(p.skills) }))}
             onPick={showSkill}
           />
-          <HiddenMoth moth={1} style={{ right: -4, bottom: -30 }} />
+          <HiddenMoth moth={1} spot={0} />
+          <HiddenMoth moth={1} spot={1} />
+          <HiddenMoth moth={1} spot={2} />
         </div>
       </div>
       <ProjectList current={skill === null ? index : null} onPick={showProject} />
-      <HiddenMoth moth={5} style={{ right: 34, bottom: 52 }} />
+      <HiddenMoth moth={5} spot={0} />
+      <HiddenMoth moth={5} spot={1} />
     </>
   );
 }

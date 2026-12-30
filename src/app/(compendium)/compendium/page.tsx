@@ -16,6 +16,7 @@ export default function FrontPage() {
             <br />
             <span className="red">Al-‘În</span>
           </h1>
+          <HiddenMoth moth={0} />
           <p className="slogan">
             <span className="bk">Crafted with melancholy and precision.</span>
           </p>
@@ -26,7 +27,6 @@ export default function FrontPage() {
           <ReturnLink />
         </div>
         <BigSigil />
-        <HiddenMoth moth={0} style={{ right: -6, bottom: 26 }} />
       </main>
     </>
   );

@@ -2,22 +2,25 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { cleanHunt, emptyHunt, huntStep, recallHunt, revealAfter, type Hunt, type HuntAction, type Reveal } from "@/lib/hunt";
+import { cleanPerches, movePerches, rollPerches } from "@/lib/perches";
 import { readJson, writeJson } from "@/lib/storage";
 
 const KEY = "hur-moths"; // every project at this web address shares one memory
+const PERCHES = "hur-perches";
 
 // null when nothing is saved, undefined when memory cannot be read
 const saved = () => readJson(KEY, (value) => (value === undefined ? undefined : value === null ? null : cleanHunt(value)));
 
 type State = {
   hunt: Hunt;
+  perches: number[]; // where each moth sits, for as long as this hunt lasts
   wrong: boolean; // the last word spelled was not the word
   ready: boolean; // saved progress has been read
   fresh: boolean; // the last change was made in this tab, not read from memory
   reveal: Reveal; // only ever owed in the tab where the word was spelled
 };
 
-const unread: State = { hunt: emptyHunt, wrong: false, ready: false, fresh: false, reveal: "no" };
+const unread: State = { hunt: emptyHunt, perches: [], wrong: false, ready: false, fresh: false, reveal: "no" };
 type Context = State & { act: (a: HuntAction) => void; setReveal: (reveal: State["reveal"]) => void };
 const HuntContext = createContext<Context>({ ...unread, act: () => {}, setReveal: () => {} });
 
@@ -27,9 +30,9 @@ export function useHunt(): { hunt: Hunt; wrong: boolean; act: (a: HuntAction) =>
 }
 
 // Until `ready`, the hunt looks empty, so nothing that depends on it should be drawn.
-export function useHuntState(): { ready: boolean; fresh: boolean } {
-  const { ready, fresh } = useContext(HuntContext);
-  return { ready, fresh };
+export function useHuntState(): Pick<State, "ready" | "fresh" | "perches"> {
+  const { ready, fresh, perches } = useContext(HuntContext);
+  return { ready, fresh, perches };
 }
 
 export function useReveal(): Pick<Context, "reveal" | "setReveal"> {
@@ -55,19 +58,25 @@ export default function HuntProvider({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     // after the first drawing, which the server made without knowing the progress
-    const first = setTimeout(() => put({ hunt: readJson(KEY, cleanHunt), wrong: false, ready: true, fresh: false, reveal: "no" }));
+    const first = setTimeout(() => {
+      let perches = readJson(PERCHES, cleanPerches);
+      if (!perches) writeJson(PERCHES, (perches = rollPerches()));
+      put({ hunt: readJson(KEY, cleanHunt), perches, wrong: false, ready: true, fresh: false, reveal: "no" });
+    });
 
     // Another tab may have caught, solved or restarted. Memory is read again, because a
     // notice can arrive late and a sleeping page gets none.
     const refresh = () => {
       const { hunt, ready } = latest.current;
       if (!ready) return;
+      const perches = readJson(PERCHES, cleanPerches);
+      if (perches && perches.join() !== latest.current.perches.join()) put({ ...latest.current, perches });
       const next = recallHunt(hunt, saved(), unsaved.current);
       if (next.solved === hunt.solved && next.found.join() === hunt.found.join()) return;
-      put({ hunt: next, wrong: false, ready: true, fresh: false, reveal: "no" });
+      put({ ...latest.current, hunt: next, wrong: false, ready: true, fresh: false, reveal: "no" });
     };
     const changed = (event: StorageEvent) => {
-      if (event.key === KEY || event.key === null) refresh();
+      if (event.key === KEY || event.key === PERCHES || event.key === null) refresh();
     };
     const woken = (event: PageTransitionEvent) => {
       if (event.persisted) refresh();
@@ -97,8 +106,10 @@ export default function HuntProvider({ children }: { children: React.ReactNode }
         writeJson(KEY, record);
         unsaved.current = readJson(KEY, (value) => JSON.stringify(value)) !== JSON.stringify(record);
       }
+      let { perches } = latest.current;
+      if (action.type === "restart") writeJson(PERCHES, (perches = movePerches(perches)));
       const reveal = revealAfter(latest.current.reveal, before, hunt);
-      put({ hunt, wrong, ready: true, fresh: true, reveal });
+      put({ hunt, perches, wrong, ready: true, fresh: true, reveal });
     },
     [put],
   );

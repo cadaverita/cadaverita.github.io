@@ -2,7 +2,7 @@
 
 /* an empty place at the end of the label, so the label itself does not change */
 .mothdoor-perch{position:relative}
-.mothdoor-moth{position:absolute;left:16px;bottom:-4px;padding:0;border:0;background:none;color:#1d0b10;cursor:pointer;transition:color .3s;outline-offset:4px;-webkit-tap-highlight-color:transparent}
+.mothdoor-moth{position:absolute;left:16px;bottom:-6px;padding:0;border:0;background:none;color:#1d0b10;cursor:pointer;transition:color .3s;outline-offset:4px;-webkit-tap-highlight-color:transparent}
 .mothdoor-moth svg{display:block;max-width:none}
 .mothdoor-moth[data-lit],.mothdoor-moth[data-known],.mothdoor-moth:hover,.mothdoor-moth:focus-visible{color:#d81c26}
 .mothdoor-moth:focus-visible,.mothdoor-moth[data-back=keys]:focus{outline:2px solid #ff3236}

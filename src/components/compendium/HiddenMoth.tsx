@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { Ink, pick } from "@/components/door/MothInk";
 import { mothRows, shutRows, type Letter } from "@/lib/art";
 import { dissolve } from "@/lib/dissolve";
@@ -74,14 +74,14 @@ function passFocus(moth: HTMLElement) {
 type Props = {
   moth: number;
   specimen?: boolean; // dead in its case: bigger, still, and its letter shows
-  style?: CSSProperties;
+  spot?: number; // shown only when this is the place picked for it; without one it never moves
 };
 
-export default function HiddenMoth({ moth, specimen, style }: Props) {
+export default function HiddenMoth({ moth, specimen, spot }: Props) {
   const { hunt, act } = useHunt();
-  const { ready } = useHuntState();
+  const { ready, perches } = useHuntState();
   const button = useRef<HTMLButtonElement>(null);
-  const shown = ready && !hunt.found.includes(moth);
+  const shown = ready && !hunt.found.includes(moth) && (spot === undefined || perches[moth] === spot);
   const block = specimen ? 8 : 3;
 
   useEffect(() => {
@@ -104,7 +104,7 @@ export default function HiddenMoth({ moth, specimen, style }: Props) {
   };
 
   return (
-    <button ref={button} type="button" className={specimen ? "moth plain" : "moth"} style={style} aria-label="A moth" onClick={take}>
+    <button ref={button} type="button" className={specimen ? "moth plain" : `moth perch-${moth}${spot === undefined ? "" : `-${spot}`}`} aria-label="A moth" onClick={take}>
       <svg viewBox={`0 0 ${width} ${height}`} width={width * block} height={height * block} shapeRendering="crispEdges" aria-hidden="true">
         <g className="w" style={delay}>
           <Ink rows={pick(plain, true)} />

@@ -15,6 +15,7 @@ export default function BestiaryPage() {
       <HiddenCode source={hiddenCode("lib/art.ts")} />
       <main className="page bestiary">
         <h1 className="bk">Bestiary</h1>
+        <HiddenMoth moth={3} spot={1} />
         {entries.map(({ slug, date, title, facts, html, specimen, emblem, note }) => (
           <article key={slug} className={specimen ? "entry case" : "entry"}>
             <div>
@@ -41,7 +42,8 @@ export default function BestiaryPage() {
             )}
           </article>
         ))}
-        <HiddenMoth moth={3} style={{ left: "46%", bottom: 60 }} />
+        <HiddenMoth moth={3} spot={0} />
+        <HiddenMoth moth={3} spot={2} />
       </main>
     </>
   );

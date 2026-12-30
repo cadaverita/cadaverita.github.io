@@ -298,12 +298,34 @@ button.cell:hover{border-color:var(--hot);color:var(--hot)}
 #tray.few .rowl{gap:5px;margin-top:4px;justify-content:flex-start}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 #skip{position:fixed;right:22px;bottom:20px;z-index:50;padding:8px 14px;border:1px solid #8a1420;background:var(--k)}
-@media(max-width:1120px){.home .moth{right:0!important}}
-/* clear of a tray in the bottom left corner */
-@media(max-width:1079px){.bestiary>.moth{left:auto!important;right:14px!important}}
+/* where they sit: .perch-<moth>-<spot>, see lib/perches.ts */
+/* the first is beside the name and a little brighter, because it is what starts the hunt */
+.home>div:first-child{position:relative}
+.perch-0{left:222px;top:0;color:rgb(74,13,22)}
+.perch-1-0{right:-4px;bottom:-30px}
+.perch-1-1{left:-4px;top:-14px}
+.perch-1-2{right:-4px;top:-14px}
+.perch-2-0{right:-6px;top:206px}
+.perch-2-1{left:236px;top:30px}
+.perch-3-0{left:46%;bottom:60px}
+.perch-3-1{left:300px;top:30px}
+.perch-5-0{right:34px;bottom:52px}
+.perch-5-2{right:0;top:-4px}
+.perch-6-0{right:30px;top:34px}
+.perch-6-1{left:46%;bottom:52px}
+.perch-2-2,.perch-3-2,.perch-5-1,.perch-6-2{left:34px;bottom:52px}
+/* above a tray in the bottom left corner */
+@media(max-width:1079px){
+  .perch-3-0,.perch-6-1{left:auto;right:14px}
+  body:has(#tray.few:not([hidden])) :is(.perch-2-2,.perch-3-2,.perch-5-1,.perch-6-2){bottom:124px}
+}
 @media(max-width:860px){
-  .home .moth{right:14px!important}
-  .diary .moth{top:44px!important;right:20px!important}
+  .perch-0{left:170px;top:-14px}
+  .perch-1-1{left:-16px;top:-30px}
+  .perch-1-2{right:-16px;top:-30px}
+  .perch-2-0{top:44px;right:20px}
+  .perch-2-1{left:186px;top:22px}
+  .perch-3-1{left:auto;right:14px;top:22px}
   .cell{width:34px}
 }
 /* on wide screens a small tray moves up into the header */
@@ -314,7 +336,7 @@ button.cell:hover{border-color:var(--hot);color:var(--hot)}
 /* narrow enough to leave a moth on the right in reach */
 @media(max-width:860px){
   #tray.few{max-width:calc(100% - 92px)}
-  .works>.moth{right:14px!important}
+  .perch-5-0{right:14px}
 }
 @media(max-width:374px){
   .cell{width:30px}
@@ -342,7 +364,7 @@ html:not([data-pointer]):has(header :focus-visible,#tray :focus-visible){scroll-
 @media(max-width:1079px){
   html:has(#tray.few:not([hidden])){scroll-padding-bottom:140px}
   html:has(#tray:not([hidden],.few)){scroll-padding-bottom:195px}
-  body:has(#tray.few:not([hidden])) .page{padding-bottom:180px}
+  body:has(#tray.few:not([hidden])) .page{padding-bottom:204px}
   body:has(#tray:not([hidden],.few)) .page{padding-bottom:200px}
 }
 /* on phones the grown tray is kept as low as it can be */

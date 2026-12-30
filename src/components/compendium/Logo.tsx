@@ -1,7 +1,7 @@
-import { SMALL } from "@/lib/art";
-import { mirror, runs } from "@/lib/pixels";
+import { smallRows } from "@/lib/art";
+import { runs } from "@/lib/pixels";
 
-const rows = mirror(SMALL);
+const rows = smallRows();
 
 // The moth logo. `block` is the size of one block in pixels: whole numbers only.
 export default function Logo({ block = 3 }: { block?: number }) {
